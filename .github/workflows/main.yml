@@ -1,22 +1,26 @@
-name: CI Pipeline 
+name: CI Pipeline
 
-On: 
- Push: 
-  branches:
-   - main 
+on:
+  push:
+    branches:
+      - main
 
-Jobs: 
- Build: 
-  runs-on: ubuntu-latest 
+jobs:
+  build:
+    runs-on: ubuntu-latest
 
-  Steps: 
-   - name: Checkout Repository
-   uses: actions/checkout@v4 
-   - name: Display Welcome Message
-   run: echo "Continuous Integration Started" 
-   - name: Display Current Directory
-   run: pwd 
-   - name: List Repository Files
-   run: ls 
-   - name: Display Completion Message
-   run: echo "Pipeline Executed Successfully" 
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Display Welcome Message
+        run: echo "Continuous Integration Started"
+
+      - name: Display Current Directory
+        run: pwd
+
+      - name: List Repository Files
+        run: ls
+
+      - name: Display Completion Message
+        run: echo "Pipeline Executed Successfully"
